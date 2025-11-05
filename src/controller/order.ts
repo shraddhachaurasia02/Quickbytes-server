@@ -27,7 +27,7 @@ async function saveOrder(req: any, res: Response, next: NextFunction) {
                 "Order Recived",
                 200,
                 {
-                    paymentLink: `upi://pay?pa=7827797430@pthdfc&tn='OTP:${newOrder.otp}'&pn=SnapMeal&cu=INR&am=${amount}`,
+                    paymentLink: `upi://pay?pa=7678324205@pthdfc&tn='OTP:${newOrder.otp}'&pn=SnapMeal&cu=INR&am=${amount}`,
                 },
                 true
             )
