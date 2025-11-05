@@ -24,6 +24,23 @@ const orderSchema = new mongoose.Schema({
         type: Number,
         required: true,
     },
+    // Razorpay payment fields
+    paymentId: {
+        type: String,
+        default: null,
+    },
+    razorpayOrderId: {
+        type: String,
+        default: null,
+    },
+    paymentStatus: {
+        type: String,
+        default: null,
+    },
+    amount: {
+        type: Number,
+        default: 0,
+    },
 });
 const Order = mongoose.model("Order", orderSchema);
 

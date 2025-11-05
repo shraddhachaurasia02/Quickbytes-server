@@ -20,13 +20,19 @@ async function saveOrder(req: any, res: Response, next: NextFunction) {
             status: "unverified",
             userId: req.user,
             otp: Math.floor(1000 + Math.random() * 9000),
+            amount: amount,
         });
-        newOrder.save();
+        const savedOrder = await newOrder.save();
         res.json(
             APIResponse(
-                "Order Recived",
+                "Order Received",
                 200,
                 {
+                    orderId: savedOrder._id.toString(),
+                    _id: savedOrder._id.toString(),
+                    amount: amount,
+                    otp: savedOrder.otp,
+                    // Keep paymentLink for backward compatibility (optional)
                     paymentLink: `upi://pay?pa=7827797430@pthdfc&tn='OTP:${newOrder.otp}'&pn=SnapMeal&cu=INR&am=${amount}`,
                 },
                 true
